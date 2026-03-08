@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women's Day Certificate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Pacifico&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(to right, #ffe6f0, #fff0f8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .container, .certificate {
+    text-align: center;
+    border-radius: 25px;
+    padding: 30px;
+    width: 500px;
+    height: 500px;
+    box-shadow: 0 15px 35px rgba(214,51,132,0.3);
+    background: linear-gradient(to bottom right, #fff0f8, #ffe6f0);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  h1 {
+    color: #d63384;
+    font-size: 32px;
+    margin-bottom: 5px;
+    font-family: 'Pacifico', cursive;
+  }
+
+  h3 {
+    color: #d63384;
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  input[type="text"] {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #d63384;
+    width: 80%;
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+
+  button {
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(to right, #ff69b4, #ff85c1);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: linear-gradient(to right, #ff85c1, #ffb3d9);
+  }
+
+  .footer-text {
+    margin-top: auto;
+    font-size: 14px;
+    color: #d63384;
+    font-weight: bold;
+  }
+
+  .certificate {
+    display: none;
+    border: 4px dashed #ff69b4;
+    box-shadow: 0 10px 20px rgba(214,51,132,0.2);
+    flex-direction: column;
+  }
+
+  .certificate h2 {
+    color: #d63384;
+    font-size: 28px;
+    margin-bottom: 15px;
+    font-family: 'Great Vibes', cursive;
+  }
+
+  #recipientName {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    color: #d63384;
+    font-weight: bold;
+  }
+
+  .certificate p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .certificate::before, .certificate::after {
+    content: '🌸';
+    font-size: 35px;
+    position: absolute;
+    opacity: 0.3;
+  }
+  .certificate::before { top: 10px; left: 10px; }
+  .certificate::after { bottom: 10px; right: 10px; }
+
+  .flower {
+    position: absolute;
+    font-size: 20px;
+    pointer-events: none;
+    opacity: 0.8;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="inputContainer">
+  <h1>Happy Women's Day!</h1>
+  <h3>8 March</h3>
+  <input type="text" id="nameInput" placeholder="Enter your name">
+  <br>
+  <button onclick="showCertificate()">Get Your Certificate</button>
+  <div class="footer-text">Made by GS🖤</div>
+</div>
+
+<div class="certificate" id="certificate">
+  <h2>Certificate of Appreciation</h2>
+  <p>This certificate is proudly presented to <span id="recipientName"></span> 🌸</p>
+  <p>In recognition of your brightness, beauty, and wonderful spirit on the occasion of Women's Day. 🌷</p>
+  <p>Wishing you a joyful day!</p>
+</div>
+
+<script>
+function showCertificate() {
+  const name = document.getElementById('nameInput').value.trim();
+  if(name === "") {
+    alert("Please enter your name!");
+  } else {
+    document.getElementById('inputContainer').style.display = 'none';
+    const certDiv = document.getElementById('certificate');
+    certDiv.style.display = 'flex';
+    document.getElementById('recipientName').textContent = name;
+
+    for(let i=0; i<20; i++) {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.textContent = '🌸';
+      flower.style.left = Math.random() * window.innerWidth + 'px';
+      flower.style.fontSize = (15 + Math.random()*25) + 'px';
+      flower.style.animationDuration = (4 + Math.random()*4) + 's';
+      document.body.appendChild(flower);
+      flower.addEventListener('animationend', () => flower.remove());
+    }
+  }
+}
+</script>
+
+</body>
+</html>
